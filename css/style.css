@@ -586,4 +586,131 @@ h3 { font-size: 1.6rem; }
 }
 @media (max-width: 520px) {
   .bon__opcje { grid-template-columns: 1fr; }
-  
+}
+
+/* ---------- wejście do portfolio: klisza / polaroidy (js/portfolio-intro.js) ---------- */
+.portfolio--intro { overflow: clip; }
+.portfolio--intro .filters, .portfolio--intro .gallery, .portfolio--intro .gallery__more { display: none !important; }
+.pintro { margin: 0 auto; max-width: 1000px; }
+.pintro__scena {
+  display: flex; flex-direction: column; align-items: center; gap: 1.4rem; width: 100%;
+  background: none; border: 0; padding: 1rem 0; margin: 0; color: inherit; font: inherit; cursor: pointer;
+}
+.pintro__scena:disabled { cursor: default; }
+.pintro__napis { font-size: clamp(1.4rem, 3vw, 1.8rem); color: var(--wood-dark); animation: pintroNapis 2.6s ease-in-out infinite; }
+.pintro__scena:hover .pintro__napis, .pintro__scena:focus-visible .pintro__napis { color: var(--bark); }
+.is-start .pintro__napis { animation: none; opacity: 0; transition: opacity .3s; }
+@keyframes pintroNapis { 50% { opacity: .55; } }
+
+/* A: klisza */
+.klisza { --puszka: clamp(64px, 10vw, 96px); --tasma: clamp(104px, 15vw, 150px);
+  display: flex; align-items: center; width: 100%; height: calc(var(--tasma) + 50px); }
+.klisza__puszka {
+  position: relative; flex: none; width: var(--puszka); height: 100%; z-index: 2; border-radius: 8px;
+  background: linear-gradient(90deg, #15120f, #4b433b 28%, #2b251f 55%, #141110);
+  box-shadow: 6px 12px 24px -10px rgba(40, 30, 22, .7);
+  transition: rotate .3s;
+}
+.klisza__puszka::before, .klisza__puszka::after {
+  content: ""; position: absolute; left: -3px; right: -3px; height: 9px; border-radius: 4px;
+  background: linear-gradient(90deg, #0d0b09, #5a5149 30%, #26211c 60%, #0d0b09);
+}
+.klisza__puszka::before { top: -3px; }
+.klisza__puszka::after { bottom: -3px; }
+.klisza__szpula {
+  position: absolute; top: -15px; left: 50%; translate: -50% 0; width: 34%; height: 14px; border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #6b645c, #d6d0c6 40%, #8d867d 70%, #5a544d);
+}
+.klisza__etykieta {
+  position: absolute; inset: 16% 0; display: flex; align-items: center; justify-content: center; gap: .5rem;
+  writing-mode: vertical-rl; rotate: 180deg;
+  background: linear-gradient(90deg, rgba(0,0,0,.4), transparent 30%, rgba(255,255,255,.12) 45%, transparent 60%, rgba(0,0,0,.45)), var(--wood);
+  color: var(--paper);
+}
+.klisza__etykieta b { font: 600 clamp(1.1rem, 2vw, 1.5rem) var(--serif); letter-spacing: .12em; }
+.klisza__etykieta i { font: 400 clamp(.7rem, 1.2vw, .85rem) var(--sans); letter-spacing: .25em; font-style: normal; opacity: .85; }
+.klisza__wylot {
+  position: absolute; right: -7px; top: 50%; translate: 0 -50%; width: 9px; height: calc(var(--tasma) + 8px);
+  border-radius: 2px; background: #0c0a08;
+}
+.klisza__okno {
+  position: relative; flex: none; width: 36%; height: var(--tasma); overflow: hidden;
+  animation: kliszaOddech 3.6s ease-in-out infinite;
+  transition: width 1.15s cubic-bezier(.3, .75, .25, 1);
+}
+.klisza__tasma {
+  position: absolute; right: 0; top: 0; bottom: 0; display: flex; gap: 10px; padding: 0 0 0 10px;
+  padding-block: calc(var(--tasma) * .16);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, var(--linen) 7px 15px, transparent 15px 22px) left 0 top calc(var(--tasma) * .045) / 100% calc(var(--tasma) * .07) no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 7px, var(--linen) 7px 15px, transparent 15px 22px) left 0 bottom calc(var(--tasma) * .045) / 100% calc(var(--tasma) * .07) no-repeat,
+    linear-gradient(#55301a, #6e3f1e 50%, #55301a);
+  clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 42%, 100% 100%, 0 100%);
+}
+.klisza__klatka { position: relative; flex: none; height: 100%; aspect-ratio: 3 / 2; background: #1f140c; }
+.klisza__klatka img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: invert(1) sepia(.55) saturate(1.7) hue-rotate(-12deg) brightness(.85) contrast(.85);
+  transition: filter 1s ease .45s;
+}
+.klisza__numer {
+  position: absolute; left: 4px; bottom: calc(var(--tasma) * -.15); font: 500 9px/1 var(--sans);
+  letter-spacing: .1em; color: #f0b25e; opacity: .8;
+}
+.klisza__jezyk { flex: none; width: 46px; }
+.pintro__scena:hover .klisza__puszka { rotate: -3deg; }
+.is-start .klisza__okno { animation: none; width: calc(100% - var(--puszka)); }
+.is-start .klisza__klatka img { filter: none; }
+@keyframes kliszaOddech { 50% { width: 39%; } }
+@media (max-width: 600px) { .klisza__okno { width: 52%; } @keyframes kliszaOddech { 50% { width: 56%; } } }
+
+/* B: polaroidy na sznurku */
+.pintro--polaroid .pintro__scena { position: relative; display: block; height: clamp(270px, 33vw, 345px); }
+.pintro--polaroid .pintro__napis { position: absolute; left: 0; right: 0; bottom: 0; }
+.sznurek { position: absolute; left: 0; top: 0; width: 100%; height: 100px; overflow: visible; transform-origin: 50% 0; }
+.sznurek path { fill: none; stroke: #9b7650; stroke-width: 2.5; stroke-dasharray: 5 2; vector-effect: non-scaling-stroke; }
+.polaroid {
+  position: absolute; width: clamp(104px, 15vw, 158px); translate: -50% 0; transform-origin: 50% 0;
+  rotate: var(--kat); animation: polKolys 4.2s ease-in-out infinite var(--opozn);
+}
+.pintro__scena:hover .polaroid { animation-duration: 1.8s; }
+.polaroid__klamerka {
+  position: absolute; top: -16px; left: 50%; translate: -50% 0; width: 11px; height: 34px; z-index: 2; border-radius: 2px;
+  background: linear-gradient(90deg, #b8854f, #e0b783 40%, #8a5f36 50%, #c99a62 56%, #d8ad78);
+  box-shadow: 1px 2px 3px rgba(40, 30, 22, .35);
+}
+.polaroid__klamerka::after {
+  content: ""; position: absolute; left: -2px; right: -2px; top: 42%; height: 4px; border-radius: 2px;
+  background: linear-gradient(#c9c4bc, #77726b);
+}
+.polaroid__kartka {
+  display: block; padding: 7% 7% 0; background: #fdfcf8;
+  box-shadow: 0 10px 20px -10px rgba(40, 30, 22, .55), 0 1px 2px rgba(40, 30, 22, .2);
+}
+.polaroid__foto { display: block; aspect-ratio: 1; overflow: hidden; background: #2b241e; }
+.polaroid__foto img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) saturate(.9); }
+.polaroid__podpis {
+  display: block; min-height: 2.1em; padding: .3em 0 .35em; text-align: center; color: var(--bark);
+  font: 400 clamp(.95rem, 1.5vw, 1.2rem) var(--script); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.is-start .polaroid { animation: none; }
+.is-start .polaroid__kartka { animation: polSpad .85s cubic-bezier(.55, 0, .85, .45) var(--spad) forwards; }
+.is-start .polaroid__klamerka { animation: polKlamerka .35s ease-out var(--spad); }
+.is-start .sznurek { animation: sznurekPodskok .9s ease-out .1s; }
+@keyframes polKolys { 0%, 100% { rotate: var(--kat); } 50% { rotate: calc(var(--kat) * -.5); } }
+@keyframes polSpad {
+  0% { transform: none; }
+  14% { transform: translateY(-8px) rotate(calc(var(--obrot) * .08)); }
+  70% { opacity: 1; }
+  100% { transform: translateY(460px) rotate(var(--obrot)); opacity: 0; }
+}
+@keyframes polKlamerka { 40% { scale: 1.35 1; } }
+@keyframes sznurekPodskok { 30% { transform: scaleY(.7); } 60% { transform: scaleY(1.08); } }
+
+/* błysk flesza */
+.pintro-blysk {
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #fff 0 35%, #fff8ec 75%, #f6ead2);
+  animation: pintroBlysk .8s ease-out forwards;
+}
+@keyframes pintroBlysk { 0% { opacity: 0; } 11% { opacity: .95; } 100% { opacity: 0; } }
