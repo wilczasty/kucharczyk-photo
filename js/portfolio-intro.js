@@ -3,14 +3,13 @@
      "klisza"   – puszka z kliszą, taśma z negatywami; po kliknięciu taśma się rozwija i negatywy „wywołują się”
      "polaroid" – polaroidy na sznurku przypięte klamerkami; po kliknięciu klamerki puszczają i zdjęcia spadają
      "album"    – zamknięty album ze zdjęciem w okienku okładki; po kliknięciu okładka się otwiera
-     "fotografka" – ilustrowana fotografka od tyłu, z aparatem przy oku, przed nią rozmyty kadr; kliknięcie = zdjęcie
    Który wariant: SITE_CONFIG.portfolioIntro (js/config.js) – "" = wyłączone (galeria od razu, jak dawniej).
-   Podgląd bez zmiany ustawień: adres strony + ?intro=klisza / polaroid / album / fotografka (za każdym razem),
+   Podgląd bez zmiany ustawień: adres strony + ?intro=klisza / polaroid / album (za każdym razem),
    ?intro=0 = bez.
    Zwykły odwiedzający widzi ilustrację tylko przy pierwszej wizycie (localStorage), potem od razu galerię.
    Przy „ogranicz ruch” w systemie – od razu galeria. */
 (function () {
-  const WARIANTY = ["klisza", "polaroid", "album", "fotografka"];
+  const WARIANTY = ["klisza", "polaroid", "album"];
   const KLUCZ = "portfolio-intro-widziane";
   const param = new URLSearchParams(location.search).get("intro");
   const wymuszone = WARIANTY.includes(param);
@@ -148,21 +147,10 @@
     napis.textContent = "kliknij, żeby otworzyć album";
   }
 
-  /* ---------- wariant D: fotografka od tyłu ---------- */
-  if (wariant === "fotografka") {
-    scena.setAttribute("aria-label", "Zrób zdjęcie – pokaż portfolio");
-    const kadr = zdjecia.find(p => p.w > p.h * 1.15) || zdjecia[0];
-    const f = el("span", "fotografka", scena);
-    obrazek(kadr, el("span", "fotografka__tlo", f));
-    el("span", "fotografka__af", f);
-    const postac = el("span", "fotografka__postac", f);
-    postac.innerHTML = fotografkaSvg();
-    napis.textContent = "kliknij, żeby zrobić zdjęcie";
-  }
   scena.appendChild(napis);
 
   /* ---------- kliknięcie: animacja → błysk → galeria ---------- */
-  const CZAS = { klisza: 1250, polaroid: 900, album: 1350, fotografka: 420 };
+  const CZAS = { klisza: 1250, polaroid: 900, album: 1350 };
   scena.addEventListener("click", e => {
     if (scena.disabled) return;
     const zKlawiatury = e.detail === 0;
@@ -181,62 +169,4 @@
       blysk.addEventListener("animationend", () => blysk.remove());
     }, CZAS[wariant]);
   });
-  // ilustracja: kobieta od tyłu (warkocz, sweter), łokcie w górze, aparat przy oku
-  function fotografkaSvg() { return `<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="fkSweter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d7a58"/><stop offset="1" stop-color="#55603f"/></linearGradient>
-      <linearGradient id="fkWlosy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3b27"/><stop offset="1" stop-color="#3e281b"/></linearGradient>
-    </defs>
-    <!-- aparat -->
-    <rect x="108" y="136" width="184" height="56" rx="9" fill="#2a2420"/>
-    <rect x="108" y="130" width="184" height="13" rx="6" fill="#5b534c"/>
-    <rect x="124" y="121" width="22" height="11" rx="3" fill="#8a837a"/>
-    <rect x="256" y="122" width="16" height="9" rx="3" fill="#a39b90"/>
-    <rect x="108" y="150" width="184" height="3" fill="#3b332d"/>
-    <!-- przedramiona -->
-    <path d="M90 238 L128 186" stroke="#5f6b4c" stroke-width="38" stroke-linecap="round"/>
-    <path d="M310 238 L272 186" stroke="#5f6b4c" stroke-width="38" stroke-linecap="round"/>
-    <path d="M118 200 L134 178" stroke="#7d8966" stroke-width="30" stroke-linecap="round"/>
-    <path d="M282 200 L266 178" stroke="#7d8966" stroke-width="30" stroke-linecap="round"/>
-    <!-- dłonie -->
-    <ellipse cx="128" cy="166" rx="17" ry="21" fill="#e3b796"/>
-    <path d="M116 176 h22 M116 168 h22" stroke="#c99a7a" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-    <path d="M118 152 q10 -8 20 0" stroke="#c99a7a" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <ellipse cx="272" cy="166" rx="17" ry="21" fill="#e3b796"/>
-    <path d="M262 176 h22 M262 168 h22" stroke="#c99a7a" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
-    <rect x="258" y="124" width="10" height="28" rx="5" fill="#e3b796"/>
-    <path d="M262 152 q10 -8 20 0" stroke="#c99a7a" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <!-- ramiona -->
-    <path d="M150 272 L90 238" stroke="#66724f" stroke-width="48" stroke-linecap="round"/>
-    <path d="M250 272 L310 238" stroke="#66724f" stroke-width="48" stroke-linecap="round"/>
-    <!-- plecy -->
-    <path d="M58 400 C62 318 96 266 152 252 L248 252 C304 266 338 318 342 400 Z" fill="url(#fkSweter)"/>
-    <path d="M118 400 C122 356 126 322 140 290 M282 400 C278 356 274 322 260 290" stroke="#4d5739" stroke-width="2" fill="none" opacity=".5"/>
-    <path d="M150 400 V306 M175 400 V298 M225 400 V298 M250 400 V306" stroke="#4d5739" stroke-width="1.5" opacity=".25"/>
-    <!-- szyja i kołnierz -->
-    <rect x="183" y="196" width="34" height="64" rx="12" fill="#d9a988"/>
-    <path d="M166 255 Q200 270 234 255" stroke="#7d8966" stroke-width="11" fill="none" stroke-linecap="round"/>
-    <!-- pasek aparatu -->
-    <path d="M114 180 Q126 232 170 256 M286 180 Q274 232 230 256" stroke="#3a2f28" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <!-- uszy -->
-    <ellipse cx="150" cy="166" rx="7" ry="12" fill="#dcae8d"/>
-    <ellipse cx="250" cy="166" rx="7" ry="12" fill="#dcae8d"/>
-    <!-- głowa (włosy) -->
-    <ellipse cx="200" cy="158" rx="51" ry="59" fill="url(#fkWlosy)"/>
-    <path d="M162 124 Q176 186 200 212 M238 124 Q224 186 200 212 M200 100 L200 212 M181 106 Q186 170 200 212 M219 106 Q214 170 200 212" stroke="#2f1f15" stroke-width="2" fill="none" opacity=".45"/>
-    <path d="M176 112 Q200 102 224 112" stroke="#7a5236" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
-    <path d="M158 140 q-6 22 2 40" stroke="#6e4a31" stroke-width="2" fill="none" opacity=".7"/>
-    <!-- warkocz -->
-    <g fill="#4a3021" stroke="#2f1f15" stroke-width="1.5">
-      <ellipse cx="194" cy="226" rx="15" ry="14" transform="rotate(-25 194 226)"/>
-      <ellipse cx="206" cy="246" rx="15" ry="14" transform="rotate(25 206 246)"/>
-      <ellipse cx="195" cy="266" rx="14" ry="13" transform="rotate(-25 195 266)"/>
-      <ellipse cx="206" cy="285" rx="14" ry="13" transform="rotate(25 206 285)"/>
-      <ellipse cx="197" cy="304" rx="13" ry="12" transform="rotate(-25 197 304)"/>
-      <ellipse cx="206" cy="321" rx="12" ry="11" transform="rotate(25 206 321)"/>
-      <ellipse cx="199" cy="337" rx="11" ry="10" transform="rotate(-25 199 337)"/>
-    </g>
-    <rect x="194" y="345" width="14" height="7" rx="3" fill="#a8743f"/>
-    <path d="M195 352 Q190 368 194 378 Q201 370 201 360 Q203 372 210 376 Q212 364 207 352 Z" fill="#4a3021"/>
-  </svg>`; }
 })();
