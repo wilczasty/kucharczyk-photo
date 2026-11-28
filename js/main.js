@@ -45,6 +45,7 @@
         const json = await res.json();
         if (!json.ok) throw new Error(json.blad || "błąd");
         form.reset();
+        form.dispatchEvent(new CustomEvent("ek:wyslano", { detail: { imie: f.name } }));   // js/efekty.js (podziękowanie)
         status.textContent = "Dziękuję! Wiadomość wysłana – potwierdzenie przyjdzie na Twojego maila.";
         status.classList.add("ok");
       } catch (err) {

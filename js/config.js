@@ -16,4 +16,9 @@ window.SITE_CONFIG = {
   // którą odwiedzający klika przy pierwszej wizycie. Podgląd bez zmiany: ?intro=klisza (albo polaroid, album, kuferek)
   portfolioIntro: "",
 
+  // Dodatkowe efekty (js/efekty.js), np. ["koperta", "opinie"]. Do wyboru: "koperta" (bon w kopercie),
+  // "podziekowanie" (polaroid po wysłaniu formularza), "opinie", "migawka" (otwarcie strony), "celownik" (kursor nad galerią).
+  // Podgląd bez zmiany: ?efekty=koperta,opinie  albo  ?efekty=wszystkie
+  efekty: [],
+
 };
