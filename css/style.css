@@ -707,55 +707,75 @@ h3 { font-size: 1.6rem; }
 @keyframes polKlamerka { 40% { scale: 1.35 1; } }
 @keyframes sznurekPodskok { 30% { transform: scaleY(.7); } 60% { transform: scaleY(1.08); } }
 
-/* C: album */
-.album {
-  --w: min(250px, 43vw); --h: calc(var(--w) * 1.3);
-  position: relative; display: block; width: calc(var(--w) * 2); height: var(--h); margin: 0 auto;
-  perspective: 2200px; translate: calc(var(--w) * -.5) 0; transition: translate 1.1s cubic-bezier(.45, .1, .2, 1);
+/* C: kuferek, obok luźne polaroidy */
+.kuferek-scena { position: relative; display: block; width: 100%; height: clamp(270px, 34vw, 360px); }
+.kuferek__luzem {
+  position: absolute; z-index: 1; width: clamp(66px, 10vw, 104px); translate: -50% 0;
+  padding: 7px 7px 24px; background: #fdfcf8; box-shadow: 0 6px 14px -6px rgba(40, 30, 22, .5), 0 1px 2px rgba(40, 30, 22, .2);
 }
-.album__strona {
-  position: absolute; left: 50%; top: 0; width: 50%; height: 100%; padding: 12% 10%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9%;
-  background: var(--paper); border-radius: 0 4px 4px 0;
-  box-shadow: 1px 1px 0 #e9dfcf, 2px 2px 0 #d6c9b4, 3px 3px 0 #ece3d4, 4px 4px 0 #cdbfa8, 12px 16px 26px -12px rgba(40, 30, 22, .55);
+.kuferek__foto { display: block; aspect-ratio: 1; overflow: hidden; background: #2b241e; }
+.kuferek__foto img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.2) saturate(.9); }
+.kuferek {
+  --w: min(290px, 58vw);
+  position: absolute; left: 50%; bottom: 10%; z-index: 2; display: block; width: var(--w); height: calc(var(--w) * .78);
+  translate: -50% 0; perspective: 900px;
 }
-.album__foto { position: relative; display: block; width: 86%; aspect-ratio: 4 / 3; background: var(--kraft); box-shadow: 0 2px 5px rgba(40, 30, 22, .3); }
-.album__foto:first-child { rotate: -2.5deg; }
-.album__foto:nth-child(2) { rotate: 2deg; }
-.album__foto img { width: 100%; height: 100%; object-fit: cover; }
-.album__foto::before, .album__foto::after { content: ""; position: absolute; width: 16px; height: 16px; background: var(--bark); z-index: 1; }
-.album__foto::before { left: -4px; top: -4px; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.album__foto::after { right: -4px; bottom: -4px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-.album__okladka {
-  position: absolute; left: 50%; top: 0; width: 50%; height: 100%; z-index: 2;
-  transform-origin: left center; transform-style: preserve-3d;
-  transition: transform 1.25s cubic-bezier(.5, .05, .25, 1);
+.kuferek::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -5%; height: 10%; border-radius: 50%; background: rgba(40, 30, 22, .3); filter: blur(6px); z-index: 0; }
+.kuferek__korpus {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 61.5%; z-index: 2; border-radius: 4px 4px 7px 7px;
+  background:
+    linear-gradient(90deg, transparent 13%, #3b2f27 13% 19%, transparent 19% 81%, #3b2f27 81% 87%, transparent 87%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 2px, transparent 2px 11px),
+    linear-gradient(#9b6a3d, #8a5a32 31%, #5e3b20 33.3%, #9b6a3d 33.4%, #8a5a32 64%, #5e3b20 66.6%, #9b6a3d 66.7%, #7d5130);
+  box-shadow: inset 0 -6px 10px -4px rgba(0, 0, 0, .35), 0 12px 22px -12px rgba(40, 30, 22, .6);
 }
-.album__przod, .album__tyl { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.album__przod {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
-  border-radius: 0 6px 6px 0; color: #dcbb83;
-  background-color: var(--forest);
-  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
-                    repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
-  box-shadow: inset 12px 0 14px -8px rgba(0, 0, 0, .55), 12px 16px 26px -12px rgba(20, 16, 12, .6);
+.kuferek__wieko {
+  position: absolute; left: -2%; right: -2%; bottom: 61.5%; height: 38.5%; z-index: 3;
+  border-radius: 50% 50% 5px 5px / 75% 75% 5px 5px; transform-origin: 50% 100%;
+  background:
+    linear-gradient(90deg, transparent 14%, #3b2f27 14% 20%, transparent 20% 80%, #3b2f27 80% 86%, transparent 86%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .05) 0 2px, transparent 2px 11px),
+    linear-gradient(#b07c4a, #8a5a32 70%, #6b4326);
+  box-shadow: inset 0 6px 10px -6px rgba(255, 230, 190, .35), inset 0 -3px 0 #4a2f1c;
 }
-.album__przod::before { content: ""; position: absolute; left: 7%; top: 4%; bottom: 4%; border-left: 1px dashed rgba(220, 187, 131, .45); }
-.album__okienko { display: block; width: 58%; aspect-ratio: 1; padding: 5px; border: 1.5px solid #c9a36a; margin-bottom: .6rem; }
-.album__okienko img { width: 100%; height: 100%; object-fit: cover; filter: sepia(.15); }
-.album__tytul { font: 500 clamp(1.4rem, 3.2vw, 2rem) var(--serif); letter-spacing: .06em; }
-.album__autor { font: 400 clamp(.55rem, 1.2vw, .7rem) var(--sans); letter-spacing: .3em; text-transform: uppercase; opacity: .85; }
-.album__tyl {
-  display: flex; align-items: center; justify-content: center; transform: rotateY(180deg);
-  border-radius: 6px 0 0 6px; color: var(--bark);
-  background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.25), transparent 60%), var(--kraft);
-  box-shadow: inset -10px 0 14px -8px rgba(40, 30, 22, .35);
+.kuferek__zamek {
+  position: absolute; left: 50%; bottom: 38%; z-index: 4; width: 13%; aspect-ratio: 3 / 4; translate: -50% 0;
+  border-radius: 3px 3px 45% 45%; background: linear-gradient(135deg, #f0d08e, #c69a52 50%, #8f6a33);
+  box-shadow: 0 2px 4px rgba(40, 30, 22, .45);
 }
-.album__dedykacja { font-size: clamp(1.2rem, 2.6vw, 1.7rem); rotate: -4deg; }
-.pintro__scena:hover .album__okladka { transform: rotateY(-14deg); }
-.is-start .album { translate: 0 0; }
-.is-start .album__okladka { transform: rotateY(-180deg) !important; }
-
+.kuferek__zamek::after {
+  content: ""; position: absolute; left: 50%; top: 40%; width: 18%; height: 34%; translate: -50% 0;
+  border-radius: 50% 50% 2px 2px; background: #3b2a18;
+}
+.kuferek__otwor { position: absolute; left: 2%; right: 2%; bottom: 57%; height: 10%; z-index: 1; border-radius: 50%; background: #2a1a10; }
+.kuferek__blask {
+  position: absolute; left: -10%; right: -10%; bottom: 45%; height: 80%; z-index: 0; opacity: 0;
+  background: radial-gradient(ellipse at 50% 70%, rgba(255, 226, 160, .95), rgba(255, 214, 140, .35) 40%, transparent 70%);
+  transition: opacity .6s ease .35s;
+}
+.kuferek__srodek { position: absolute; left: 10%; right: 10%; bottom: 40%; height: 40%; z-index: 1; display: flex; justify-content: center; align-items: flex-end; gap: 4%; }
+.kuferek__mini {
+  display: block; width: 26%; padding: 4px 4px 13px; background: #fdfcf8; box-shadow: 0 2px 6px rgba(40, 30, 22, .35);
+  rotate: calc((var(--i) - 1) * 9deg); transition: translate .7s cubic-bezier(.3, 1.4, .5, 1) calc(.4s + var(--i) * .08s);
+}
+.pintro__scena:hover .kuferek__wieko { animation: wiekoDrgnij .5s ease-in-out; }
+.is-start .kuferek__wieko { animation: wiekoOtworz 1s cubic-bezier(.3, .6, .3, 1) forwards; }
+.is-start .kuferek__blask { opacity: 1; }
+.is-start .kuferek__mini { translate: 0 -88%; }
+@keyframes wiekoDrgnij { 30% { transform: translateY(-3px) rotate(-1deg); } 60% { transform: translateY(-1px) rotate(1deg); } }
+@keyframes wiekoOtworz {
+  0% { transform: none; }
+  14% { transform: translateY(-4px) rotate(-1.5deg); }
+  28% { transform: translateY(-2px) rotate(1deg); z-index: 3; }
+  45% { z-index: 0; }
+  100% { transform: translateY(-95%) rotateX(58deg); filter: brightness(.7); z-index: 0; }
+}
+@media (max-width: 600px) {
+  .kuferek { --w: 50vw; }
+  .kuferek__luzem:nth-child(2), .kuferek__luzem:nth-child(4) { display: none; }
+  .kuferek__luzem:nth-child(1) { left: 12% !important; }
+  .kuferek__luzem:nth-child(3) { left: 88% !important; }
+}
 /* błysk flesza */
 .pintro-blysk {
   position: fixed; inset: 0; z-index: 1000; pointer-events: none;

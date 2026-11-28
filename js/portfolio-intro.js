@@ -2,16 +2,17 @@
    Dwa warianty do wyboru (propozycja z 2026-11-28):
      "klisza"   – puszka z kliszą, taśma z negatywami; po kliknięciu taśma się rozwija i negatywy „wywołują się”
      "polaroid" – polaroidy na sznurku przypięte klamerkami; po kliknięciu klamerki puszczają i zdjęcia spadają
-     "album"    – zamknięty album ze zdjęciem w okienku okładki; po kliknięciu okładka się otwiera
+     "kuferek"  – drewniany kuferek, obok luźne polaroidy; po kliknięciu wieko się uchyla, ze środka światło i zdjęcia
    Który wariant: SITE_CONFIG.portfolioIntro (js/config.js) – "" = wyłączone (galeria od razu, jak dawniej).
-   Podgląd bez zmiany ustawień: adres strony + ?intro=klisza / polaroid / album (za każdym razem),
+   Podgląd bez zmiany ustawień: adres strony + ?intro=klisza / polaroid / kuferek (za każdym razem),
    ?intro=0 = bez.
    Zwykły odwiedzający widzi ilustrację tylko przy pierwszej wizycie (localStorage), potem od razu galerię.
    Przy „ogranicz ruch” w systemie – od razu galeria. */
 (function () {
-  const WARIANTY = ["klisza", "polaroid", "album"];
+  const WARIANTY = ["klisza", "polaroid", "kuferek"];
   const KLUCZ = "portfolio-intro-widziane";
-  const param = new URLSearchParams(location.search).get("intro");
+  let param = new URLSearchParams(location.search).get("intro");
+  if (param === "album") param = "kuferek";      // stary link do podglądu
   const wymuszone = WARIANTY.includes(param);
   const wariant = wymuszone ? param : param === "0" ? "" : (window.SITE_CONFIG || {}).portfolioIntro;
   if (!WARIANTY.includes(wariant)) return;
@@ -130,27 +131,39 @@
     });
     napis.textContent = "kliknij, żeby zdjąć zdjęcia ze sznurka";
   }
-  /* ---------- wariant C: album ---------- */
-  if (wariant === "album") {
-    scena.setAttribute("aria-label", "Otwórz album – pokaż portfolio");
-    const [okladkowe, ...srodek] = wybierz(3);
-    const album = el("span", "album", scena);
-    const strona = el("span", "album__strona", album);
-    srodek.forEach(p => obrazek(p, el("span", "album__foto", strona)));
-    const okladka = el("span", "album__okladka", album);
-    const przod = el("span", "album__przod", okladka);
-    obrazek(okladkowe, el("span", "album__okienko", przod));
-    el("span", "album__tytul", przod).textContent = "Portfolio";
-    el("span", "album__autor", przod).textContent = "Ewelina Kucharczyk";
-    const tyl = el("span", "album__tyl", okladka);
-    el("span", "album__dedykacja script", tyl).textContent = "zapraszam do środka";
-    napis.textContent = "kliknij, żeby otworzyć album";
+  /* ---------- wariant C: kuferek z polaroidami obok ---------- */
+  if (wariant === "kuferek") {
+    scena.setAttribute("aria-label", "Otwórz kuferek – pokaż portfolio");
+    const zdj = wybierz(7);
+    const sc = el("span", "kuferek-scena", scena);
+    // luźne polaroidy obok kuferka: [lewo %, dół %, obrót]
+    [[19, 8, -14], [30, 2, 9], [71, 5, 11], [81, 15, -7]].forEach(([l, d, k], i) => {
+      const p = zdj[(i + 3) % zdj.length];
+      const pol = el("span", "kuferek__luzem", sc);
+      pol.style.left = `${l}%`;
+      pol.style.bottom = `${d}%`;
+      pol.style.rotate = `${k}deg`;
+      obrazek(p, el("span", "kuferek__foto", pol));
+    });
+    const k = el("span", "kuferek", sc);
+    el("span", "kuferek__blask", k);
+    el("span", "kuferek__otwor", k);
+    const srodek = el("span", "kuferek__srodek", k);
+    zdj.slice(0, 3).forEach((p, i) => {
+      const m = el("span", "kuferek__mini", srodek);
+      m.style.setProperty("--i", i);
+      obrazek(p, el("span", "kuferek__foto", m));
+    });
+    el("span", "kuferek__korpus", k);
+    el("span", "kuferek__wieko", k);
+    el("span", "kuferek__zamek", k);
+    napis.textContent = "kliknij, żeby otworzyć kuferek";
   }
 
   scena.appendChild(napis);
 
   /* ---------- kliknięcie: animacja → błysk → galeria ---------- */
-  const CZAS = { klisza: 1250, polaroid: 900, album: 1350 };
+  const CZAS = { klisza: 1250, polaroid: 900, kuferek: 1250 };
   scena.addEventListener("click", e => {
     if (scena.disabled) return;
     const zKlawiatury = e.detail === 0;

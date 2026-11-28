@@ -12,8 +12,8 @@ window.SITE_CONFIG = {
   // i są dopisywane do tych ustawień w js/dane.js przy budowaniu strony.
   // Skrypt Google bierze nazwy i czas pakietów z tego samego cennika (opublikowany rezerwacje.json).
 
-  // Wejście do portfolio (js/portfolio-intro.js): "" = galeria od razu, "klisza" / "polaroid" / "album" = ilustracja,
-  // którą odwiedzający klika przy pierwszej wizycie. Podgląd bez zmiany: ?intro=klisza (albo polaroid, album)
+  // Wejście do portfolio (js/portfolio-intro.js): "" = galeria od razu, "klisza" / "polaroid" / "kuferek" = ilustracja,
+  // którą odwiedzający klika przy pierwszej wizycie. Podgląd bez zmiany: ?intro=klisza (albo polaroid, kuferek)
   portfolioIntro: "",
 
 };
